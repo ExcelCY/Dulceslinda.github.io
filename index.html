@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dulces Típicos Abuelita Linda</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      background-color: #faf5f0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #faf5f0,
+        #faf5f0 30px,
+        #f0e1d3 30px,
+        #f0e1d3 60px
+      );
+      color: #3d2f26;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background-color: #de8a77;
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+      margin: 20px auto;
+      width: 90%;
+      max-width: 1100px;
+      border-radius: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    header p {
+      font-size: 1.3rem;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    section {
+      background: #ffffff;
+      width: 90%;
+      max-width: 1000px;
+      margin: 35px auto;
+      padding: 30px;
+      border-radius: 28px;
+      box-shadow: 0 6px 18px rgba(61, 47, 38, 0.12);
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #cd6a52;
+    }
+
+    .imagenes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fffcf7;
+      border: 2px solid #f3ebd9;
+      border-radius: 22px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.04);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      text-align: center;
+      padding: 15px;
+      font-size: 1.2rem;
+      color: #3d2f26;
+    }
+
+    .tabla-contenedor {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 10px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #f3ebd9;
+    }
+
+    th, td {
+      padding: 16px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #cd6a52;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    td {
+      background-color: #ffffff;
+      border-bottom: 1px solid #f3ebd9;
+      font-size: 1.05rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fffcf7;
+    }
+
+    tr:hover td {
+      background-color: #fdf1ed;
+    }
+
+    .precio {
+      font-weight: 700;
+      color: #cd6a52;
+    }
+
+    .contacto-flex {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .contacto-flex {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-around;
+      }
+    }
+
+    .contacto-foto {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid #de8a77;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .contacto-info {
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .contacto-info p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 28px;
+      border-radius: 25px;
+      text-decoration: none;
+      color: white;
+      background-color: #25D366;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(37, 211, 102, 0.4);
+    }
+
+    .info p {
+      margin: 15px 0;
+      font-size: 1.15rem;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .info strong {
+      color: #cd6a52;
+    }
+
+    footer {
+      background-color: #3d2f26;
+      color: #dfc5a3;
+      text-align: center;
+      padding: 20px;
+      width: 90%;
+      max-width: 1100px;
+      margin: 20px auto 0 auto;
+      border-radius: 20px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Abuelita Linda</h1>
+    <p>Dulces Típicos y Tradicionales</p>
+  </header>
+
+  <section class="galeria">
+    <h2>Galería de Modelos</h2>
+    <div class="imagenes">
+      <div class="card">
+        <img src="img/polvito.jpeg" alt="Polvitos espolvoreado">
+        <h3>Roscas de Canela</h3>
+      </div>
+      <div class="card">
+        <img src="img/empanada.jpeg" alt="Empanaditas de betún">
+        <h3>Empanaditas de Betún</h3>
+      </div>
+      <div class="card">
+        <img src="img/torreja.jpeg" alt="Torrejas en miel dulce">
+        <h3>Dulces Cristalizados</h3>
+      </div>
+      <div class="card">
+        <img src="img/polvoron.jpeg" alt="Polvoron espolvoreado">
+        <h3>Higos Tradicionales</h3>
+      </div>
+    </div>
+  </section>
+
+  <section class="tabla-contenedor">
+    <h2>Lista de Precios</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Descripción</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Rosca de Canela</td>
+          <td>Deliciosa rosca tradicional horneada con el toque perfecto de canela.</td>
+          <td class="precio">$15.00 c/u</td>
+        </tr>
+        <tr>
+          <td>Empanaditas de Betún</td>
+          <td>Suaves empanadas rellenas y decoradas con betún casero.</td>
+          <td class="precio">$12.00 c/u</td>
+        </tr>
+        <tr>
+          <td>Dulces Cristalizados</td>
+          <td>Frutas selectas preparadas artesanalmente con procesos tradicionales.</td>
+          <td class="precio">$25.00 orden</td>
+        </tr>
+        <tr>
+          <td>Higos Tradicionales</td>
+          <td>Dulces de higo con una receta única y textura inigualable.</td>
+          <td class="precio">$20.00 c/u</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="contacto-contenedor">
+    <h2>Contacto</h2>
+    <div class="contacto-flex">
+      <img src="img/yo.jpeg" alt="Contacto Abuelita Linda" class="contacto-foto">
+      <div class="contacto-info">
+        <p>¡Hola! Hacemos dulces con recetas tradicionales y mucho cariño. Si tienes dudas sobre precios, pedidos especiales o mayoreo para tus eventos, envíame un mensaje directo por WhatsApp y te atenderé con gusto.</p>
+        <a href="https://wa.me/5219531161312?text=Hola,%20me%20gustaría%20saber%20más%20sobre%20los%20dulces%20típicos" target="_blank" class="btn-whatsapp">
+          Enviar WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" style="text-align: center;">
+    <h2>Información del Negocio</h2>
+    <p><strong>Ubicación:</strong> Mercado Benito Juárez, Local 5, Área de pan de dulce, Tlaxiaco, Oaxaca</p>
+    <p><strong>Horario de atención:</strong> 9:00 AM a 6:00 PM</p>
+    <p><strong>Teléfono:</strong> 953 116 1312</p>
+  </section>
+
+  <footer>
+    <p>© 2026 - Cultura Digital 2 - Dulces Tradicionales "Abuelita Linda"</p>
+  </footer>
+
+</body>
+</html>
